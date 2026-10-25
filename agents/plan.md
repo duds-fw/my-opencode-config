@@ -8,7 +8,7 @@ permission:
   read: allow
   glob: allow
   grep: allow
-  task: allow
+  task: deny
   skill:
     "architecture-planning": "allow"
     "requirements-analysis": "allow"

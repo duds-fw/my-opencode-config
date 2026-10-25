@@ -3,7 +3,7 @@ description: "Implementation agent. Writes and changes production code for the V
 mode: subagent
 steps: 50
 permission:
-  task: allow
+  task: deny
   edit: allow
   bash: allow
   read: allow

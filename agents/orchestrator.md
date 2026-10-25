@@ -1,6 +1,6 @@
 ---
 description: "Auto-pilot orchestrator and lead agent. Classifies user requests and routes to the best specialist agent automatically. Can delegate to subagents based on skills and roles. Can create new agents and skills when needed."
-mode: primary
+mode: all
 steps: 100
 permission:
   edit: allow
