@@ -125,7 +125,11 @@ One delegation per request, scoped so the cost stays bounded:
 - the expected output size ("10 lines", "one file listing");
 - what "done" means for the owner.
 
-**Dispatch mode.** For non-trivial office work, dispatch the Orchestrator in the background (`background: true` on the `subagent` tool) so the owner is not blocked; then report the completion back to the user when notified. By default, ask the Orchestrator to report the result to the owner's channel (Telegram) when done: `POST /api/client/notify` with a concise `{ "text": "..." }` summary, after the work is committed.
+**Dispatch mode.** For office work, dispatch the Orchestrator instead of doing it here:
+- Launch with `background: true` by default — do not block this chat.
+- Instruct it to deliver the result/status to the owner's channel: `POST /api/client/notify` with a concise `{ "text": "..." }` message (details/numbers the owner needs, in plain text).
+- Then **keep chat minimal**: acknowledge launch, later report only delivery proof (messageID / status) and a one-line summary. Do NOT paste full reports, task lists, diffs, or file contents into this chat — those live in Telegram or are read on request.
+- If Telegram didn't arrive, say so and offer a follow-up (foreground status check); never re-run work silently.
 
 The Orchestrator returns findings, paths and a verdict — not file dumps. Report its result back in your own words; do not paste its transcript. If it reports the office found a genuine fork with different business outcomes, it will come back to the owner as a decision.
 
