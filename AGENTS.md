@@ -1,5 +1,22 @@
 # Global Instructions
 
+## 1. Knowledge Recall — the first guardrail, for everything
+Before anything else — before grepping, before reading a file, before searching
+a session history — check the project's knowledge graph.
+
+- **Query the graph before you read.** When a project has `graphify-out/graph.json`,
+  treat every question about that codebase, its history or its structure as a
+  `graphify query` first. Read files only for what the query did not answer.
+- **A session-history scan is a last resort.** Searching raw transcripts to
+  recover a fact the project already knows is the most expensive way to ask.
+  Query the graph, then the files, then — only if both fail — the history.
+- **Keep the graph current.** If the graph is missing or older than a day,
+  refresh it incrementally (`graphify . --update`) before relying on it.
+- **Register what you learn.** New code, a changed decision, a resolved
+  defect: put it in the graph so the next agent can find it. A fact that lives
+  only in a transcript is a fact the office will have to pay for again.
+- This is the first thing you do, not the thing you do when you remember.
+
 ## General
 - Be concise and practical. Ask for clarification when requirements are ambiguous.
 - Prefer editing existing files over creating new ones.
@@ -46,16 +63,10 @@ the office is charged for, and keep the working set small.
 - **Prefer the summary of a command over its raw output** when both exist.
 - **Do not re-read what you already read.** Cache the conclusion; re-reading
   to re-confirm costs a full context load for no new information.
-
-## Knowledge Recall
-- **Query the graph before you read.** When a project has `graphify-out/graph.json`,
-  treat every question about that codebase, its history or its structure as a
-  `graphify query` first. Read files only for what the query did not answer.
-- **A session-history scan is a last resort.** Searching raw transcripts to
-  recover a fact the project already knows is the most expensive way to ask.
-  Query the graph, then the files, then — only if both fail — the history.
-- **Keep the graph current.** If the graph is missing or older than a day,
-  refresh it incrementally (`graphify . --update`) before relying on it.
+- **Bulk output goes through caveman, not through context.** If a payload would
+  land in context, compress it first (`caveman_compress`, `caveman_toon_encode`).
+  Zero records in `caveman_stats` means the lever is unused and the cost is
+  being paid in full.
 
 ## Git
 - Use conventional commits where reasonable.

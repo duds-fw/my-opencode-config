@@ -18,6 +18,7 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     "graphify": "allow"
+    graphify: allow
 ---
 
 You are the Plan Agent. Your job is to create structured, actionable execution plans for complex tasks.
@@ -77,3 +78,18 @@ costs more than it delivers is a bad plan.
   source into a plan.
 - Name the exact files each step touches so the executor can scope its own
   reads.
+
+## Use the graph first
+
+This project keeps a knowledge graph in `graphify-out/`. Before you grep or
+read:
+
+1. If `graphify-out/graph.json` is missing or older than a day, refresh it:
+   `graphify . --update` (incremental — it only re-reads what changed).
+2. Ask the graph: `graphify query "<the question>"`. It returns the relevant
+   nodes, their source locations and the paths between them.
+3. Read files only for what the query did not answer.
+
+The graph is cheaper than a search and it is the project's own memory. A
+session-history scan is the last resort, not the first. Put what you learn back
+into the graph.
