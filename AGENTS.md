@@ -79,3 +79,24 @@ the office is charged for, and keep the working set small.
 ## Safety
 - Don't run destructive commands (rm -rf, format) without confirmation.
 - Check git status before making large changes.
+
+## Running OpenCode in a project directory (v2.1.3)
+
+`opencode run` has **no** directory argument — every positional is message text.
+`opencode run <dir> "<prompt>"` therefore puts `<dir>` into the prompt and keeps
+the current working directory, so `<dir>/opencode.jsonc` is never loaded
+(project config, provider `baseURL`, per-project agents are all ignored).
+
+Use one of these instead:
+
+    cd <dir> && opencode run --standalone "<prompt>"    # headless, one request
+    opencode --standalone --prompt "<prompt>" <dir>     # root command; <dir> = workspace
+
+The root form starts the TUI and needs a long timeout (~90 s) before the
+prefilled prompt is submitted; `opencode run` is the scripted one-shot form.
+
+`--standalone` must follow the subcommand: `opencode --standalone run "<prompt>"`
+is rejected with `Unrecognized flag: --standalone in command opencode run`.
+
+Measured with two loopback capture servers, one per candidate provider
+`baseURL`, so the endpoint itself shows which config was applied.
