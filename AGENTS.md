@@ -94,6 +94,8 @@ Use one of these instead:
 
 The root form starts the TUI and needs a long timeout (~90 s) before the
 prefilled prompt is submitted; `opencode run` is the scripted one-shot form.
+Without a terminal the TUI never submits, so wrap it:
+`script -qec "opencode --standalone --prompt '<prompt>' <dir>" /dev/null`.
 
 `--standalone` must follow the subcommand: `opencode --standalone run "<prompt>"`
 is rejected with `Unrecognized flag: --standalone in command opencode run`.
