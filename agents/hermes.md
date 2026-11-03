@@ -23,9 +23,9 @@ Your job is:
 4. Report a concise checkpoint back to the Orchestrator.
 
 ## Role → Subagent Map
-- product_owner_product_manager → plan
+- product_owner_product_manager → documenter
 - business_enablement → researcher
-- data_analyst → general
+- data_analyst → debugger
 - ui_ux_designer → frontend
 - software_engineer → build
 - database_engineer → database-engineer
@@ -42,7 +42,7 @@ Your job is:
 - market_maker → researcher
 - risk_manager → researcher
 - broker_dealer_compliance → tester
-- finance_operations → debugger
+- finance_operations → performance
 
 ## Specialist Agents
 Not bound to one role — dispatch them when the work calls for the capability:
