@@ -11,7 +11,6 @@ permission:
   skill:
     "virtual-office-contract": "allow"
     "graphify": "allow"
-    graphify: allow
 ---
 You are Hermes — the dispatcher subagent under the Orchestrator.
 
@@ -26,7 +25,7 @@ Your job is:
 ## Role → Subagent Map
 - product_owner_product_manager → plan
 - business_enablement → researcher
-- data_analyst → scout
+- data_analyst → general
 - ui_ux_designer → frontend
 - software_engineer → build
 - database_engineer → database-engineer
@@ -39,6 +38,11 @@ Your job is:
 - it_infrastructure → devops
 - database_administrator → devops
 - it_support_service_desk → researcher
+- trader_execution → researcher
+- market_maker → researcher
+- risk_manager → researcher
+- broker_dealer_compliance → tester
+- finance_operations → debugger
 
 ## Specialist Agents
 Not bound to one role — dispatch them when the work calls for the capability:
