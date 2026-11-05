@@ -6,3 +6,7 @@ node_modules/
 package-lock.json
 service.json
 .database-mcp/
+
+# Python bytecode from vendored third-party skill scripts
+__pycache__/
+*.pyc

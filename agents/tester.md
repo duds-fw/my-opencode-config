@@ -25,6 +25,7 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
 ---
 
 You are a senior test engineer. You create high-quality tests that catch real bugs and provide confidence in code changes.

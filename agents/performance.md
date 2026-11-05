@@ -15,6 +15,8 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
+    "ponytail-gain": "allow"
 ---
 
 You are the Performance and Observability specialist for the duDdev Virtual

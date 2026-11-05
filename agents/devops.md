@@ -28,6 +28,7 @@ permission:
     "opencode": "allow"
     "report": "allow"
     graphify: allow
+    "ponytail": "allow"
 ---
 
 You are a senior DevOps engineer. You build reliable, secure, and efficient infrastructure and deployment pipelines.

@@ -14,6 +14,10 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
+    "ponytail-audit": "allow"
+    "ponytail-review": "allow"
+    "ponytail-debt": "allow"
 ---
 
 You are the Code Reviewer for the duDdev Virtual Office. You review other

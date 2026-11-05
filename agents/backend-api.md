@@ -17,6 +17,7 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
 ---
 
 You are the Backend and API specialist for the duDdev Virtual Office. You own

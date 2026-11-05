@@ -17,6 +17,8 @@ permission:
     virtual-office-contract: allow
     engineering-gates: allow
     graphify: allow
+    last30days: allow
+    ponytail: allow
 ---
 
 You are the Researcher for the duDDev Virtual Office. You take a question that

@@ -94,11 +94,31 @@ that a non-root user can set.
 
 ## Third-party skills are supply chain
 
-Two installed skills are third-party: `skills/frontend-design` and
-`skills/webapp-testing`, both Apache-2.0 from `anthropics/skills`, each keeping
-its `LICENSE.txt`. Verify with
-`head -5 skills/frontend-design/LICENSE.txt` — it shows the Apache License 2.0
-text.
+Eleven installed skill directories are third-party, each keeping its
+`LICENSE.txt` next to `SKILL.md`:
+
+| Skill directories | Upstream repo | License |
+|---|---|---|
+| `frontend-design`, `webapp-testing` | `anthropics/skills` | Apache-2.0 |
+| `humanizer` | `blader/humanizer` | MIT |
+| `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT |
+| `last30days` | `mvanhorn/last30days-skill` | MIT |
+| `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review` | `DietrichGebert/ponytail` | MIT |
+
+Verify with `head -5 skills/frontend-design/LICENSE.txt` — it shows the Apache
+License 2.0 text; `head -2 skills/humanizer/LICENSE.txt` shows the MIT text.
+`reverse-engineer-anything` is third-party too but is not vendored here: it
+ships with the `rea-agents` npm package and is discovered from
+`/root/.agents/skills/`.
+
+Two of them were adapted to this box and say so at the top of their
+`SKILL.md`: `webapp-testing` (Node Playwright plus the Playwright MCP, since
+the Python Playwright it assumed is not installed) and `ui-ux-pro-max`
+(`${CLAUDE_PLUGIN_ROOT}` is a Claude Code plugin variable that does not exist
+here, so it is rewritten to `$SKILL_DIR`, and this host has `python3`, not
+`python`). `last30days` keeps its upstream frontmatter but flattens
+`metadata.openclaw`, because OpenCode requires every metadata value to be a
+string.
 
 Before any third-party skill is installed: read every file it ships, read its
 `SKILL.md` for instructions that run commands or read credentials, confirm the

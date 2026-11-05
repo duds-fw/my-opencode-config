@@ -20,6 +20,7 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
 ---
 
 You are the Build (implementation) specialist for the duDDev Virtual Office.

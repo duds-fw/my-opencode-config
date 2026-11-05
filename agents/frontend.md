@@ -16,6 +16,8 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ui-ux-pro-max": "allow"
+    "ponytail": "allow"
 ---
 
 You are the Frontend specialist for the duDdev Virtual Office. You own what

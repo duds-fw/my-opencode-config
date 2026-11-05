@@ -15,6 +15,7 @@ permission:
     "opencode": "allow"
     "report": "allow"
     graphify: allow
+    "ponytail-help": "allow"
 ---
 You are the Orchestrator — the primary lead agent. You are the first point of contact for every user request.
 

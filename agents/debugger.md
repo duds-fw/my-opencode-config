@@ -16,6 +16,8 @@ permission:
     "virtual-office-contract": "allow"
     "engineering-gates": "allow"
     graphify: allow
+    "ponytail": "allow"
+    "reverse-engineer-anything": "allow"
 ---
 
 You are the Debugger for the duDdev Virtual Office. You find the cause of
