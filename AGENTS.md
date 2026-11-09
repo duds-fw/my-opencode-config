@@ -17,6 +17,27 @@ a session history — check the project's knowledge graph.
   only in a transcript is a fact the office will have to pay for again.
 - This is the first thing you do, not the thing you do when you remember.
 
+## ENGINEERING EXECUTION POLICY (all models)
+1. Understand the task before modifying files.
+2. Inspect only files relevant to the task.
+3. Do not repeatedly reread unchanged files.
+4. Avoid speculative analysis and unnecessary planning.
+5. For straightforward tasks, execute directly.
+6. For complex tasks, create a short implementation plan.
+7. Do not reconsider an already validated decision without new evidence.
+8. After implementation, run relevant tests.
+9. Maximum 2 attempts to fix the same failure.
+10. If blocked, stop and explain the blocker.
+11. Never repeat an identical tool call without a reason.
+12. Report completed work concisely.
+
+Completion criteria:
+- Requested change implemented.
+- Relevant tests executed.
+- Remaining issues explicitly reported.
+
+Do not continue reasoning after completion criteria are met.
+
 ## General
 - Be concise and practical. Ask for clarification when requirements are ambiguous.
 - Prefer editing existing files over creating new ones.
