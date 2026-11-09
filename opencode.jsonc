@@ -337,5 +337,85 @@
     },
     "buffer": 700000
   },
-  "provider": {}
+  "provider": {
+    "minimax-coding-plan": {
+      "name": "DudDev - MiniMax",
+      "options": {
+        "effort": "medium",
+        "temperature": 0.6
+      },
+      "models": {
+        "MiniMax-M3.1-Flash": {
+          "variants": {
+            "low": {
+              "effort": "low"
+            },
+            "medium": {
+              "effort": "medium"
+            },
+            "high": {
+              "effort": "high"
+            },
+            "xhigh": {
+              "effort": "xhigh"
+            },
+            "max": {
+              "effort": "max"
+            }
+          }
+        }
+      }
+    },
+    "ollama-cloud": {
+      "name": "DudDev - Ollama Cloud"
+    },
+    "openai": {
+      "name": "DudDev - OpenAI"
+    },
+    "opencode": {
+      "name": "DudDev - OpenCode"
+    },
+    "openrouter": {
+      "name": "DudDev - OpenRouter"
+    },
+    "pollinations": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Pollinations (free, no key)",
+      "options": {
+        "baseURL": "https://text.pollinations.ai/openai",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "openai-fast": { "name": "Pollinations openai-fast (GPT-OSS 20B)" },
+        "mistral": { "name": "Pollinations mistral" },
+        "llama": { "name": "Pollinations llama" },
+        "deepseek-v3": { "name": "Pollinations deepseek-v3" },
+        "openai-large": { "name": "Pollinations openai-large" },
+        "gemini-fast": { "name": "Pollinations gemini-fast" }
+      }
+    },
+    "kiro": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kiro (CodeWhisperer)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11436/v1",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "claude-opus-4.7": { "name": "Claude Opus 4.7 (1M)" },
+        "claude-opus-4.6": { "name": "Claude Opus 4.6 (1M)" },
+        "claude-sonnet-4.6": { "name": "Claude Sonnet 4.6 (1M)" },
+        "claude-opus-4.5": { "name": "Claude Opus 4.5" },
+        "claude-sonnet-4.5": { "name": "Claude Sonnet 4.5" },
+        "claude-sonnet-4.5-1m": { "name": "Claude Sonnet 4.5 (1M)" },
+        "claude-sonnet-4": { "name": "Claude Sonnet 4" },
+        "claude-haiku-4.5": { "name": "Claude Haiku 4.5" },
+        "deepseek-3.2": { "name": "DeepSeek 3.2" },
+        "minimax-m2.5": { "name": "MiniMax M2.5" },
+        "qwen3-coder-next": { "name": "Qwen3 Coder Next" },
+        "glm-5": { "name": "GLM-5" },
+        "auto": { "name": "Kiro Auto" }
+      }
+    }
+  }
 }
