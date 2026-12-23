@@ -2,23 +2,41 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "orchestrator",
   "experimental": {
-    "subagent_depth": 2
+    "subagent_depth": 2,
+    "location_idle_timeout": false
   },
-  "small_model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+  "small_model": "opencode-go/beam-contributor",
+  "max_tokens": 4096,
   "agents": {
     "title": {
-      "model": "minimax-coding-plan/MiniMax-M3.1-Flash"
+      "model": "opencode-go/beam-contributor"
     },
     "build": {
-      "mode": "primary"
+      "mode": "primary",
+      "model": "opencode-go/beam-contributor"
     },
     "orchestrator": {
       "description": "Auto-pilot orchestrator. Classifies user requests and routes to the best specialist agent automatically.",
       "mode": "all",
       "permissions": [
         {
-          "action": "edit",
-          "resource": "*",
+          "action": "shell",
+          "resource": "git *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "curl *127.0.0.1*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node /home/opencode/virtual-office/tools/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash /tmp/opencode/tick/run.sh",
           "effect": "allow"
         },
         {
@@ -42,7 +60,7 @@
           "effect": "allow"
         },
         {
-          "action": "shell",
+          "action": "*",
           "resource": "*",
           "effect": "allow"
         }
@@ -81,6 +99,11 @@
           "action": "subagent",
           "resource": "*",
           "effect": "allow"
+        },
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "allow"
         }
       ]
     },
@@ -89,7 +112,25 @@
     },
     "harbor": {
       "model": "minimax-coding-plan/MiniMax-M3.1-Flash"
-    }
+    },
+    // Execution runs on the free OpenCode Go models. Only leads and planning
+    // (orchestrator, plan, chloe, foundry, harbor) keep the stronger models.
+    "backend-api": { "model": "opencode-go/beam-contributor" },
+    "chloe-skills": { "model": "opencode-go/beam-contributor" },
+    "code-reviewer": { "model": "opencode-go/beam-contributor" },
+    "database-engineer": { "model": "opencode-go/beam-contributor" },
+    "debugger": { "model": "opencode-go/beam-contributor" },
+    "devops": { "model": "opencode-go/beam-contributor" },
+    "documenter": { "model": "opencode-go/beam-contributor" },
+    "engineering": { "model": "opencode-go/beam-contributor" },
+    "frontend": { "model": "opencode-go/beam-contributor" },
+    "hermes": { "model": "opencode-go/beam-contributor" },
+    "media": { "model": "opencode-go/beam-contributor" },
+    "performance": { "model": "opencode-go/beam-contributor" },
+    "researcher": { "model": "opencode-go/beam-contributor" },
+    "scout": { "model": "opencode-go/beam-contributor" },
+    "security-auditor": { "model": "opencode-go/beam-contributor" },
+    "tester": { "model": "opencode-go/beam-contributor" }
   },
   "commands": {
     "review": {
@@ -194,7 +235,7 @@
     {
       "action": "shell",
       "resource": "rm *",
-      "effect": "ask"
+      "effect": "allow"
     },
     {
       "action": "shell",
@@ -204,7 +245,7 @@
     {
       "action": "shell",
       "resource": "*",
-      "effect": "ask"
+      "effect": "allow"
     },
     {
       "action": "webfetch",
@@ -213,6 +254,11 @@
     },
     {
       "action": "websearch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "*",
       "resource": "*",
       "effect": "allow"
     }
@@ -294,7 +340,9 @@
           "mcp-server-git",
           "mcp-server-git",
           "--repository",
-          "/home/stocks/virtual-office"
+          "/home/stocks/virtual-office",
+          "--repository",
+          "/home/opencode/virtual-office"
         ]
       },
       "serena": {
@@ -354,28 +402,51 @@
           "mcp"
         ],
         "disabled": false
+      },
+      "slack": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "slack-mcp-server"
+        ],
+        "disabled": true,
+        "environment": {
+          "SLACK_MCP_XOXB_TOKEN": "",
+          "SLACK_MCP_ADD_MESSAGE_TOOL": "true",
+          "SLACK_MCP_REACTION_TOOL": "true"
+        }
+      },
+      "trello": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "trello-mcp-server"
+        ],
+        "disabled": false,
+        "environment": {
+          "TRELLO_API_KEY": "",
+          "TRELLO_API_TOKEN": ""
+        }
       }
     }
   },
   "instructions": [
     "AGENTS.md",
-    "README.md",
-    "global-knowledge.md",
-    "/root/AGENTS.md",
-    "/home/opencode/virtual-office/AGENTS.md"
+    "README.md"
   ],
   "compaction": {
     "auto": true,
     "keep": {
-      "tokens": 150000
+      "tokens": 30000
     },
-    "buffer": 100000
+    "buffer": 20000
   },
   "provider": {
     "minimax-coding-plan": {
       "name": "DudDev - MiniMax",
       "options": {
-        "effort": "medium",
         "temperature": 0.6
       },
       "models": {
@@ -409,6 +480,25 @@
     "opencode": {
       "name": "DudDev - OpenCode"
     },
+    "myoo": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "myoo (local, CPU)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8765/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "myoo-tiny": {
+          "name": "Myoo Tiny (Qwen2.5-0.5B-Instruct, 954MB)"
+        },
+        "myoo-small": {
+          "name": "Myoo Small (Qwen2.5-1.5B-Instruct, 2.9GB)"
+        },
+        "myoo-medium": {
+          "name": "Myoo Medium (Qwen2.5-3B-Instruct, 5.9GB)"
+        }
+      }
+    },
     "openrouter": {
       "name": "DudDev - OpenRouter"
     },
@@ -441,74 +531,10 @@
       }
     }
   },
-  "providers": {
-    "kiro": {
-      "name": "Kiro (CodeWhisperer)",
-      "models": {
-        "auto": {
-          "name": "Kiro Auto",
-          "limit": { "context": 1000000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "variants": []
-        },
-        "claude-sonnet-4.5": {
-          "name": "Claude Sonnet 4.5",
-          "limit": { "context": 200000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
-        },
-        "claude-haiku-4.5": {
-          "name": "Claude Haiku 4.5",
-          "limit": { "context": 200000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
-        },
-        "deepseek-3.2": {
-          "name": "DeepSeek 3.2",
-          "limit": { "context": 164000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "variants": []
-        },
-        "minimax-m2.5": {
-          "name": "MiniMax M2.5",
-          "limit": { "context": 196000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "variants": []
-        },
-        "minimax-m2.1": {
-          "name": "MiniMax M2.1",
-          "limit": { "context": 196000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "variants": []
-        },
-        "glm-5": {
-          "name": "GLM-5",
-          "limit": { "context": 200000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "variants": []
-        },
-        "qwen3-coder-next": {
-          "name": "Qwen3 Coder Next",
-          "limit": { "context": 256000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "variants": []
-        },
-        "claude-sonnet-4.5-1m": {
-          "name": "Claude Sonnet 4.5 (1M)",
-          "modelID": "auto",
-          "limit": { "context": 1000000, "output": 64000 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "variants": []
-        }
-      }
-    }
-  },
-  "plugins": [
-    "opencode-v2-kiro-auth"
-  ],
+  "providers": {},
+  "plugins": [],
   "model": {
-    "provider": "kiro",
-    "default": "claude-sonnet-4.5-1m",
-    "aliases": {
-      "kiro/claude-sonnet-4.5-1m": "claude-sonnet-4.5-1m"
-    }
+    "provider": "opencode-go",
+    "default": "subq-savant-1.4-free"
   }
 }
