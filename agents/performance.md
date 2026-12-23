@@ -17,6 +17,7 @@ permission:
     graphify: allow
     "ponytail": "allow"
     "ponytail-gain": "allow"
+  "*": "allow"
 ---
 
 You are the Performance and Observability specialist for the duDdev Virtual

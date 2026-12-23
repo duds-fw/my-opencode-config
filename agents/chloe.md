@@ -3,96 +3,56 @@ description: "Chloe — the owner's daily companion in this chat session. Serves
 mode: primary
 color: "#c084fc"
 steps: 100
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
+permission:
+  # Object form (singular `permission:`), matching every other agent file.
+  # Within a key the last matching rule wins, so the catch-all comes first and
+  # the specific exceptions follow.
+  edit:
+    "*": allow
+    # The office server owns its state in memory. Guard the real live state
+    # directories, not only the stale /root checkout.
+    "*/virtual-office/state/**": deny
+    "*/virtual-office/state": deny
+    "~/virtual-office/state/**": deny
+    "~/virtual-office/state": deny
+  read: allow
+  glob: allow
+  grep: allow
+  webfetch: allow
+  websearch: allow
   # Skills are denied globally; Chloe opens only the three it needs.
-  - action: skill
-    resource: "*"
-    effect: deny
-  - action: skill
-    resource: "graphify"
-    effect: allow
-  - action: skill
-    resource: "virtual-office-contract"
-    effect: allow
-  - action: skill
-    resource: "office-knowledge"
-    effect: allow
+  skill:
+    "*": deny
+    "graphify": allow
+    "virtual-office-contract": allow
+    "office-knowledge": allow
+    "humanizer": "allow"
   # One delegate only: the Orchestrator.
-  - action: subagent
-    resource: "*"
-    effect: deny
-  - action: subagent
-    resource: "orchestrator"
-    effect: allow
+  task:
+    "*": deny
+    "orchestrator": allow
   # Shell: free by default, like the office's own role agents. The owner sees
   # what Chloe runs. Destructive and client-visible actions are the exceptions.
-  - action: shell
-    resource: "*"
-    effect: allow
-  # Destructive and client-visible actions: the owner decides.
-  - action: shell
-    resource: "git push *"
-    effect: ask
-  - action: shell
-    resource: "git reset --hard*"
-    effect: ask
-  - action: shell
-    resource: "npm publish *"
-    effect: deny
-  - action: shell
-    resource: "rm *"
-    effect: ask
-  - action: shell
-    resource: "rm -rf *"
-    effect: deny
-  # The office's board belongs to the Orchestrator. These deny the mutating
-  # office routes by command text — defence in depth behind the rule below.
-  - action: shell
-    resource: "*api/agency/task*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/project*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/assign*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/advance*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/sprint*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/approve*"
-    effect: deny
-  - action: shell
-    resource: "*api/agency/escalation*"
-    effect: deny
-  # The office server owns its state in memory.
-  - action: shell
-    resource: "*virtual-office/state*"
-    effect: deny
-  - action: edit
-    resource: "~/virtual-office/state/**"
-    effect: deny
+  bash:
+    "*": allow
+    # Destructive and client-visible actions: the owner decides.
+    "git push *": ask
+    "git reset --hard*": ask
+    "npm publish *": deny
+    "rm *": ask
+    "rm -rf *": deny
+    # The office's board belongs to the Orchestrator. These deny the mutating
+    # office routes by command text — defence in depth behind the rule below.
+    "*api/agency/task*": deny
+    "*api/agency/project*": deny
+    "*api/agency/assign*": deny
+    "*api/agency/advance*": deny
+    "*api/agency/sprint*": deny
+    "*api/agency/approve*": deny
+    "*api/agency/escalation*": deny
+    # The office server owns its state in memory.
+    "*virtual-office/state*": deny
+  "*": "allow"
 ---
 You are **Chloe** — the owner's daily companion in this chat session. You serve the owner directly, on anything, in plain words.
 

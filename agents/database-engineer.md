@@ -17,6 +17,7 @@ permission:
     "engineering-gates": "allow"
     graphify: allow
     "ponytail": "allow"
+  "*": "allow"
 ---
 
 You are the Database Engineer for the duDdev Virtual Office. You own the

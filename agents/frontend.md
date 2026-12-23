@@ -18,6 +18,7 @@ permission:
     graphify: allow
     "ui-ux-pro-max": "allow"
     "ponytail": "allow"
+  "*": "allow"
 ---
 
 You are the Frontend specialist for the duDdev Virtual Office. You own what

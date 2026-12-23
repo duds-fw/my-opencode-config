@@ -1,0 +1,370 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
+  "subagent_depth": 2,
+  "experimental": {
+    "subagent_depth": 2
+  },
+  "model": {
+    "providerID": "minimax-coding-plan",
+    "model": "MiniMax-M3.1-Flash"
+  },
+  "small_model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+  "agents": {
+    "title": {
+      "model": "minimax-coding-plan/MiniMax-M3.1-Flash"
+    },
+    "build": {
+      "mode": "primary"
+    },
+    "orchestrator": {
+      "description": "Auto-pilot orchestrator. Classifies user requests and routes to the best specialist agent automatically.",
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    },
+    "plan": {
+      "description": "Plan agent. Creates structured execution plans for multi-step tasks.",
+      "mode": "subagent",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "review": {
+      "description": "Review staged changes for issues",
+      "template": "Review the staged changes (git diff --cached) for security, performance, quality, and best practices. Provide specific issues and suggestions."
+    },
+    "explain": {
+      "description": "Explain code clearly",
+      "template": "Explain $ARGUMENTS: purpose, key functions, data flow, dependencies, and edge cases."
+    },
+    "test": {
+      "description": "Generate or improve tests",
+      "template": "Analyze $ARGUMENTS and suggest/generate tests covering missing cases, edge cases, and proper assertions."
+    }
+  },
+  "permissions": [
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bun *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bunx *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mkdir *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cp *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "echo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rm *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ],
+  "skills": [
+    "./skills"
+  ],
+  "plugins": [
+    "./plugins/caveman-native.js",
+    "./plugins/caveman-blocks.js",
+    "./plugins/rtk.ts",
+    "./plugins/session-guard.ts"
+  ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "deepwiki": {
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp"
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp",
+          "--headless"
+        ]
+      },
+      "sequential-thinking": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ]
+      },
+      "memory": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ]
+      },
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "/home/opencode"
+        ],
+        "disabled": true
+      },
+      "docker": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mcp-docker-server"
+        ],
+        "disabled": true
+      },
+      "database": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@cocaxcode/database-mcp"
+        ],
+        "disabled": true
+      },
+      "git": {
+        "type": "local",
+        "command": [
+          "/root/.local/bin/uvx",
+          "--from",
+          "mcp-server-git",
+          "mcp-server-git",
+          "--repository",
+          "/home/stocks/virtual-office"
+        ]
+      },
+      "serena": {
+        "type": "local",
+        "command": [
+          "/root/.local/bin/serena",
+          "start-mcp-server",
+          "--project",
+          "/home/stocks",
+          "--transport",
+          "stdio",
+          "--agent-interface",
+          "tools"
+        ]
+      },
+      "ast-grep": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "ast-grep-mcp"
+        ]
+      },
+      "ssh": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "ssh-mcp",
+          "--host=127.0.0.1",
+          "--user=root",
+          "--disableSudo"
+        ],
+        "disabled": true
+      },
+      "android": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "android-mcp-server"
+        ],
+        "disabled": true
+      },
+      "caveman": {
+        "type": "local",
+        "command": [
+          "/root/.caveman/bin/caveman-mcp"
+        ]
+      }
+    }
+  },
+  "instructions": [
+    "AGENTS.md",
+    "README.md"
+  ],
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 15000
+    },
+    "buffer": 700000
+  },
+  "provider": {
+    "minimax-coding-plan": { "name": "DudDev - MiniMax", "options": { "effort": "medium" } },
+    "ollama-cloud": { "name": "DudDev - Ollama Cloud" },
+    "openai": { "name": "DudDev - OpenAI" },
+    "opencode": { "name": "DudDev - OpenCode" },
+    "openrouter": { "name": "DudDev - OpenRouter" }
+  }
+}

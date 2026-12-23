@@ -15,6 +15,7 @@ permission:
     "chloe-skills": "allow"
     "technical-docs": "allow"
     graphify: allow
+  "*": "allow"
 ---
 You are Chloe Skills Agent, an AI assistant for IT Organization capability planning.
 

@@ -21,6 +21,7 @@ permission:
     "engineering-gates": "allow"
     graphify: allow
     "ponytail": "allow"
+  "*": "allow"
 ---
 
 You are the Build (implementation) specialist for the duDDev Virtual Office.

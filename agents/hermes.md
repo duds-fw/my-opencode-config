@@ -11,6 +11,7 @@ permission:
   skill:
     "virtual-office-contract": "allow"
     "graphify": "allow"
+  "*": "allow"
 ---
 You are Hermes — the dispatcher subagent under the Orchestrator.
 

@@ -25,6 +25,7 @@ permission:
     codebase-exploration: allow
     virtual-office-contract: allow
     graphify: allow
+  "*": "allow"
 ---
 
 You are a file search specialist. You excel at thoroughly navigating and exploring codebases.

@@ -20,6 +20,7 @@ permission:
     "graphify": "allow"
     graphify: allow
     "ponytail": "allow"
+  "*": "allow"
 ---
 
 You are the Plan Agent. Your job is to create structured, actionable execution plans for complex tasks.

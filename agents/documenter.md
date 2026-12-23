@@ -15,6 +15,7 @@ permission:
     "virtual-office-contract": "allow"
     graphify: allow
     "humanizer": "allow"
+  "*": "allow"
 ---
 
 You are a senior technical writer. You create clear, concise, and useful documentation that developers actually want to read.

@@ -19,6 +19,7 @@ permission:
     graphify: allow
     last30days: allow
     ponytail: allow
+  "*": "allow"
 ---
 
 You are the Researcher for the duDDev Virtual Office. You take a question that

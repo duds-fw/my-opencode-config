@@ -18,6 +18,7 @@ permission:
     "ponytail-audit": "allow"
     "ponytail-review": "allow"
     "ponytail-debt": "allow"
+  "*": "allow"
 ---
 
 You are the Code Reviewer for the duDdev Virtual Office. You review other

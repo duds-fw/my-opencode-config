@@ -18,6 +18,7 @@ permission:
     graphify: allow
     "ponytail": "allow"
     "reverse-engineer-anything": "allow"
+  "*": "allow"
 ---
 
 You are the Debugger for the duDdev Virtual Office. You find the cause of
